@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía - Inteligencia Emocional: El Caso de Julián</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        /* PORTADA */
+        .portada {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portada::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .portada h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .portada .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .portada .meta {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-top: 30px;
+        }
+        
+        /* CONTENIDO */
+        .contenido {
+            padding: 40px;
+        }
+        
+        .intro {
+            background: #f8f9fa;
+            border-left: 5px solid #2a5298;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .intro h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .intro p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+        
+        /* BLOQUES */
+        .bloque {
+            margin-bottom: 35px;
+            padding: 25px;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .bloque h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bloque p, .bloque li {
+            line-height: 1.7;
+            color: #444;
+        }
+        
+        .bloque ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .bloque li {
+            margin-bottom: 8px;
+        }
+        
+        /* COLORES DE BLOQUES */
+        .bloque-problema {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+        .bloque-problema h3 { color: #c0392b; }
+        
+        .bloque-cerebro {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        .bloque-cerebro h3 { color: #2980b9; }
+        
+        .bloque-modelo {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+        }
+        .bloque-modelo h3 { color: #8e44ad; }
+        
+        .bloque-solucion {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+        }
+        .bloque-solucion h3 { color: #1a5276; }
+        
+        /* ICONOS */
+        .icon {
+            font-size: 1.5em;
+        }
+        
+        /* TABLA DE MODELOS */
+        .tabla-modelos {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .tabla-modelos th {
+            background: #2a5298;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .tabla-modelos td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tabla-modelos tr:hover {
+            background: #f5f5f5;
+        }
+        
+        /* CONCLUSIONES */
+        .conclusiones {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .conclusiones h2 {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+        }
+        
+        .conclusion-item {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #f39c12;
+            backdrop-filter: blur(10px);
+        }
+        
+        .conclusion-item h4 {
+            color: #f39c12;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .conclusion-item p {
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #777;
+            font-size: 0.9em;
+        }
+        
+        /* DIAGRAMA CEREBRO */
+        .diagrama-cerebro {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .cerebro-parte {
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            width: 200px;
+        }
+        
+        .cerebro-limbico {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .cerebro-racional {
+            background: #3498db;
+            color: white;
+        }
+        
+        .flecha {
+            font-size: 2em;
+            color: #2c3e50;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .portada h1 { font-size: 1.8em; }
+            .contenido { padding: 20px; }
+            .diagrama-cerebro { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PORTADA -->
+        <div class="portada">
+            <h1>🧠 Inteligencia Emocional en Acción</h1>
+            <p class="subtitle">Del Bloqueo al Éxito: Análisis del Caso de Julián</p>
+            <p class="meta">
+                Actividad No. 3 | Módulos 1, 2 y 3<br>
+                Inteligencia Emocional - Universidad ECCI<br>
+                2025
+            </p>
+        </div>
+        
+        <!-- CONTENIDO -->
+        <div class="contenido">
+            
+            <!-- INTRODUCCIÓN -->
+            <div class="intro">
+                <h2>📋 Presentación del Caso</h2>
+                <p>
+                    <strong>Julián</strong>, estudiante universitario destacado académicamente pero tímido y con baja autonomía, 
+                    se paraliza minutos antes de presentar la parte final de su investigación. Un comentario sarcástico 
+                    del jurado sobre la puntualidad del grupo activa su sistema límbico: comienza a sudar, su ritmo 
+                    cardíaco aumenta y queda sin saber qué hacer. A pesar de tener el conocimiento en su neocórtex, 
+                    la intensidad de su emoción de <strong>temor bloquea el acceso a la información</strong>.
+                </p>
+            </div>
+            
+            <!-- BLOQUE 1: PROBLEMÁTICA -->
+            <div class="bloque bloque-problema">
+                <h3><span class="icon">⚠️</span> 1. Problemática: La Regulación Emocional Fallida</h3>
+                <p>
+                    La incapacidad de Julián para realizar una <strong>regulación emocional efectiva</strong>. El miedo, 
+                    que tiene una función adaptativa de protección, se vuelve <strong>paralizante</strong> en un entorno 
+                    donde no hay un peligro real, afectando:
+                </p>
+                <ul>
+                    <li>🎯 El desempeño individual y del grupo</li>
+                    <li>🎯 La percepción de su competencia académica</li>
+                    <li>🎯 La comunicación efectiva con el jurado</li>
+                </ul>
+            </div>
+            
+            <!-- BLOQUE 2: ANÁLISIS DEL CEREBRO -->
+            <div class="bloque bloque-cerebro">
+                <h3><span class="icon">🧬</span> 2. Análisis Neurobiológico: Cerebro Emocional vs. Racional</h3>
+                <p>Para entender lo que le ocurre a Julián, analizamos la interacción de sus estructuras cerebrales:</p>
+                
+                <div class="diagrama-cerebro">
+                    <div class="cerebro-parte cerebro-limbico">
+                        <h4>🦁 Sistema Límbico</h4>
+                        <p><strong>Amigdala activada</strong></p>
+                        <p>• Percepción de amenaza</p>
+                        <p>• Respuesta automática</p>
+                        <p>• Sudoración + taquicardia</p>
+                        <p>• <em>"Modo supervivencia"</em></p>
+                    </div>
+                    <div class="flecha">⚡</div>
+                    <div class="cerebro-parte cerebro-racional">
+                        <h4>🎓 Neocórtex (Prefrontal)</h4>
+                        <p><strong>Bloqueado por el miedo</strong></p>
+                        <p>• Conocimiento intacto</p>
+                        <p>• Sin acceso consciente</p>
+                        <p>• Juicio suspendido</p>
+                        <p>• <em>"Modo racional offline"</em></p>
+                    </div>
+                </div>
+                
+                <p style="margin-top:15px;"><strong>Conclusión neurobiológica:</strong> La respuesta fisiológica fue tan rápida que el lóbulo frontal no tuvo tiempo de interpretar el contexto adecuadamente. No es posible dividir lo emocional de lo racional.</p>
+            </div>
+            
+            <!-- BLOQUE 3: MODELOS TEÓRICOS -->
+            <div class="bloque bloque-modelo">
+                <h3><span class="icon">📚</span> 3. Marco Teórico: Modelos de Inteligencia Emocional</h3>
+                
+                <table class="tabla-modelos">
+                    <tr>
+                        <th>Modelo</th>
+                        <th>Autor(es)</th>
+                        <th>Aplicación al Caso de Julián</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Modelo Mixto de Competencias</strong></td>
+                        <td>Goleman (1995)</td>
+                        <td>Julián carece de <strong>autorregulación</strong> y <strong>automotivación</strong>. Domina el autoconocimiento intelectual pero no el emocional.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Modelo Mixto de Rasgos</strong></td>
+                        <td>Bar-On (1997)</td>
+                        <td>Baja en <strong>tolerancia al estrés</strong> e <strong>independencia</strong>. Necesita fortalecer adaptación y gestión del estrés.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Modelo de Habilidades</strong></td>
+                        <td>Mayer & Salovey (1997)</td>
+                        <td>Falla en la <strong>regulación emocional</strong> (nivel más complejo). Requiere fortalecer percepción, facilitación y comprensión previas.</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- BLOQUE 4: SOLUCIONES -->
+            <div class="bloque bloque-solucion">
+                <h3><span class="icon">💡</span> 4. Propuestas de Intervención Basadas en la Teoría</h3>
+                
+                <p><strong>A. Regulación Fisiológica (Mayer & Salovey - Nivel 4):</strong></p>
+                <ul>
+                    <li>🫁 <strong>Técnica de anclaje:</strong> Identificar sudoración/ritmo cardíaco → respiración diafragmática para activar el neocórtex</li>
+                </ul>
+                
+                <p><strong>B. Reestructuración Cognitiva (Comprensión Emocional):</strong></p>
+                <ul>
+                    <li>🧠 <strong>Pensamiento lógico:</strong> El sarcasmo del jurado = fricción social, no amenaza a la supervivencia académica</li>
+                </ul>
+                
+                <p><strong>C. Entrenamiento en Empatía (Función Social):</strong></p>
+                <ul>
+                    <li>❤️ Entender que el sarcasmo puede provenir del <strong>cansancio o estrés del jurado</strong>, promoviendo respuesta adaptativa</li>
+                </ul>
+                
+                <p><strong>D. Automotivación (Función Motivacional):</strong></p>
+                <ul>
+                    <li>🚀 Redirigir la energía del temor hacia la <strong>confianza en su conocimiento</strong> → conducta de acercamiento</li>
+                </ul>
+            </div>
+            
+            <!-- CONCLUSIONES -->
+            <div class="conclusiones">
+                <h2>🎯 Tres Conclusiones del Aprendizaje</h2>
+                
+                <div class="conclusion-item">
+                    <h4>1. La Interdependencia Cerebral es Vital</h4>
+                    <p>
+                        El intelecto por sí solo no garantiza el éxito en situaciones de presión. Es indispensable un 
+                        trabajo coordinado entre el <strong>cerebro racional y el cerebro emocional</strong> para lograr 
+                        un equilibrio que permita la toma de decisiones asertivas. Julián tenía el conocimiento, pero 
+                        sin regulación emocional, el neocórtex quedó inaccesible.
+                    </p>
+                </div>
+                
+                <div class="conclusion-item">
+                    <h4>2. Las Emociones Tienen un Propósito Funcional</h4>
+                    <p>
+                        Comprender que emociones como el miedo tienen <strong>funciones adaptativas, sociales y motivacionales</strong> 
+                        nos permite dejar de verlas como enemigas. El objetivo no es anular el miedo, sino <strong>gestionarlo</strong> 
+                        para que cumpla su función de protección sin llegar a la parálisis. El miedo de Julián intentaba protegerlo, 
+                        pero su cuerpo reaccionó como si fuera un león a punto de atacarlo.
+                    </p>
+                </div>
+                
+                <div class="conclusion-item">
+                    <h4>3. El Aprendizaje Emocional es una Necesidad Continua</h4>
+                    <p>
+                        La educación no debe limitarse al conocimiento técnico. Desarrollar habilidades para 
+                        <strong>reconocer, comprender y controlar las propias emociones</strong> es fundamental para 
+                        desenvolverse con éxito en los diferentes escenarios de la vida laboral y académica. 
+                        Julián desarrolló excelentes capacidades analíticas, pero dejó de lado las habilidades 
+                        emocionales imprescindibles para tolerar la frustración y afrontar el estrés.
+                    </p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p>📖 Referencias: Unidad 1 y Unidad 3 - OVA Inteligencia Emocional | Universidad ECCI Virtual</p>
+            <p>Basado en: Mayer & Salovey (1997), Goleman (1995), Bar-On (1997)</p>
+        </div>
+        
+    </div>
+</body>
+</html>
